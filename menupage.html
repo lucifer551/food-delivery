@@ -1,0 +1,170 @@
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Menu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #fafafa;
+    }
+
+    /* Header */
+    header {
+      background: #ff4c4c;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+    header a {
+      color: white;
+      text-decoration: none;
+      margin-left: 15px;
+      font-weight: bold;
+    }
+
+    /* Restaurant Info */
+    .restaurant-info {
+      background: white;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin: 20px;
+      border-radius: 10px;
+    }
+    .restaurant-info h2 {
+      margin: 0;
+    }
+    .restaurant-info p {
+      color: #555;
+    }
+
+    /* Menu Items */
+    .menu {
+      padding: 20px;
+    }
+    .menu-item {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .menu-item h3 {
+      margin: 0;
+    }
+    .menu-item p {
+      margin: 5px 0;
+      color: #777;
+    }
+    .menu-item button {
+      background: #ff4c4c;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .menu-item button:hover {
+      background: #e63b3b;
+    }
+
+    /* Floating Cart */
+    .cart-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ff4c4c;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>BITE and EAT</h1>
+    <nav>
+      <a href="homepage.html">Home</a>
+      <a href="cart.html">Cart</a>
+      <a href="profile.html">Profile</a>
+      <a href="login.html">Logout</a>
+    </nav>
+  </header>
+
+  <!-- Restaurant Info -->
+  <div class="restaurant-info">
+    <h2>Domino's Pizza</h2>
+    <p>⭐ 4.5 | 30 min | ₹200 for two</p>
+  </div>
+
+  <!-- Menu -->
+  <section class="menu">
+    <div class="menu-item">
+      <div>
+        <h3>Margherita Pizza</h3>
+        <p>Classic cheese & tomato</p>
+        <p>₹199</p>
+      </div>
+      <button onclick="addToCart()">Add</button>
+    </div>
+
+    <div class="menu-item">
+      <div>
+        <h3>Farmhouse Pizza</h3>
+        <p>Loaded with veggies</p>
+        <p>₹299</p>
+      </div>
+      <button onclick="addToCart()">Add</button>
+    </div>
+
+    <div class="menu-item">
+      <div>
+        <h3>Peppy Paneer</h3>
+        <p>Paneer with capsicum & spices</p>
+        <p>₹249</p>
+      </div>
+      <button onclick="addToCart()">Add</button>
+    </div>
+  </section>
+
+  <!-- Floating Cart Button -->
+  <button class="cart-btn" onclick="goToCart()">
+    🛒 Cart (0)
+  </button>
+
+  <script>
+    let cartCount = 0;
+
+    function addToCart() {
+      cartCount++;
+      document.querySelector(".cart-btn").innerText = `Cart (${cartCount})`;
+    }
+function goToCart() {
+      // redirect to cart page
+      window.location.href = "cart.html";
+    }
+  </script>
+
+</body>
+</html>
+

@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart - Food Delivery</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f9f9;
+    }
+
+    header {
+      background: #ff4c4c;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .cart-container {
+      width: 90%;
+      max-width: 600px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .cart-item img {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      margin-right: 10px;
+    }
+
+    .item-details {
+      flex: 1;
+    }
+
+    .item-name {
+      font-weight: bold;
+      margin: 0;
+    }
+
+    .item-price {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .remove-btn {
+      background: #e63b3b;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .total {
+      text-align: right;
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .checkout-btn {
+      display: block;
+      width: 100%;
+      background: #ff4c4c;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>Your Cart 🛒</header>
+
+  <div class="cart-container">
+
+    <!-- Example Cart Item -->
+    <div class="cart-item">
+      <img src="https://via.placeholder.com/60" alt="Pizza">
+      <div class="item-details">
+        <p class="item-name">Cheese Pizza</p>
+        <p class="item-price">$10</p>
+      </div>
+      <button class="remove-btn" onclick="removeItem(this)">Remove</button>
+    </div>
+
+    <div class="cart-item">
+      <img src="https://via.placeholder.com/60" alt="Burger">
+      <div class="item-details">
+        <p class="item-name">Chicken Burger</p>
+        <p class="item-price">$8</p>
+      </div>
+      <button class="remove-btn" onclick="removeItem(this)">Remove</button>
+    </div>
+
+    <!-- Total -->
+    <p class="total">Total: $18</p>
+
+    <!-- Checkout -->
+    <button class="checkout-btn">Proceed to Checkout</button>
+  </div>
+
+  <script>
+    function removeItem(button) {
+      const item = button.parentElement;
+      item.remove();
+      // Later you can also recalculate the total here
+    }
+  </script>
+
+</body>
+</html>
